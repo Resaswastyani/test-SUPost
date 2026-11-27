@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { THEMES, type Theme } from "@/lib/themes";
 import { useGame, type Game } from "@/lib/useGame";
@@ -12,6 +12,11 @@ export default function TicTacToe() {
   const game = useGame();
   const { theme, outcome, celebration } = game;
   const { palette } = theme;
+
+  // Match the browser / installed-app status bar to the current theme colour.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", palette.bg);
+  }, [palette.bg]);
 
   const vars = {
     background: palette.bg,

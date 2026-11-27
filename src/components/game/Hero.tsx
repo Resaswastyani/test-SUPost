@@ -69,7 +69,7 @@ export function Hero({
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[4.4rem] -z-10 flex justify-center sm:top-[4.8rem] lg:top-[calc(50%-var(--foot)/2)] lg:-translate-y-[54%]"
+        className="pointer-events-none absolute inset-x-0 top-[calc(4.4rem+env(safe-area-inset-top))] -z-10 flex justify-center sm:top-[calc(4.8rem+env(safe-area-inset-top))] lg:top-[calc(50%-var(--foot)/2)] lg:-translate-y-[54%]"
       >
         <span
           key={theme.id}
@@ -91,7 +91,7 @@ export function Hero({
 
       <FloatingPieces theme={theme} spots={SPOTS} className="-z-10" />
 
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8 lg:px-10 lg:py-6">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 lg:px-10 lg:py-6">
         <a href="#top" className={cn(DISPLAY, "text-[1.6rem] leading-none tracking-tight")}>
           Tic·Tac·Toe
         </a>
@@ -111,7 +111,7 @@ export function Hero({
         </nav>
       </header>
 
-      <div className="relative flex flex-col items-center px-5 pb-12 pt-[8.75rem] sm:px-8 sm:pt-[11rem] lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-(--foot) lg:block lg:p-0">
+      <div className="relative flex flex-col items-center px-5 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[calc(8.75rem+env(safe-area-inset-top))] sm:px-8 sm:pt-[calc(11rem+env(safe-area-inset-top))] lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-(--foot) lg:block lg:p-0">
         <div className="w-[min(86vw,26rem)] lg:absolute lg:left-1/2 lg:top-1/2 lg:w-[min(56vh,30rem)] lg:-translate-x-1/2 lg:-translate-y-[50%]">
           <GameBoard
             game={game}

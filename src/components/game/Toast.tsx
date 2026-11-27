@@ -26,7 +26,7 @@ export function Toast({ toastKey, onDone, className, children, duration = 3600 }
       key={toastKey}
       role="status"
       className={cn(
-        "animate-toast pointer-events-none fixed bottom-5 left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-semibold shadow-2xl",
+        "animate-toast pointer-events-none fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-semibold shadow-2xl",
         className,
       )}
     >
