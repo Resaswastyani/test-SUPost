@@ -14,6 +14,90 @@
   --animate-pop: pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-win: win 1.6s ease-in-out 450ms infinite;
   --animate-nudge: nudge 2.4s ease-in-out 600ms infinite;
+  --animate-toast: toast 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-drop: drop 180ms ease-out both;
+  --animate-fade: fade 220ms ease-out both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-word: word 750ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-vinyl: spin 2.2s linear infinite;
+  --animate-packet-in: packet-in 520ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
+
+  @keyframes toast {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 4deg));
+    }
+  }
+
+  @keyframes word {
+    from {
+      opacity: 0;
+      transform: translateY(12%) scale(0.96);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes packet-in {
+    from {
+      opacity: 0;
+      transform: translateY(40px) rotate(-8deg) scale(0.7);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0) scale(1);
+    }
+  }
 
   @keyframes pop {
     from {
@@ -56,21 +140,31 @@
 
 :root {
   color-scheme: dark;
+  --mark-x: var(--color-px);
+  --mark-o: var(--color-po);
+  --mark-glow: drop-shadow(0 0 8px currentColor);
 }
 
 body {
+  background-color: var(--color-ink);
+  color: #e7eaf6;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Background of the original neon design. Each design option paints its own. */
+.neon-bg {
+  position: relative;
+  isolation: isolate;
   background-color: var(--color-ink);
   background-image:
     radial-gradient(55rem 35rem at 0% -10%, rgb(34 211 238 / 0.15), transparent 60%),
     radial-gradient(50rem 35rem at 100% 0%, rgb(244 114 182 / 0.15), transparent 60%),
     radial-gradient(45rem 30rem at 50% 110%, rgb(167 139 250 / 0.14), transparent 60%);
   background-attachment: fixed;
-  color: #e7eaf6;
-  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Faint grid behind everything. */
-body::before {
+/* Faint grid behind the neon design. */
+.neon-bg::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -94,7 +188,62 @@ body::before {
 }
 
 @utility glow {
-  filter: drop-shadow(0 0 8px currentColor);
+  filter: var(--mark-glow);
+}
+
+@utility vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Seed-packet card: zig-zag crimped top edge and a ribbed seal strip. */
+.packet {
+  --zig: 5px;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(2 * var(--zig)) 100%;
+}
+
+.packet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7%;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.28) 0 2px, transparent 2px 6px);
+  border-bottom: 1px solid rgb(0 0 0 / 0.15);
+}
+
+.packet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.22) 0%, transparent 35%, transparent 70%, rgb(0 0 0 / 0.12) 100%);
+}
+
+/* Grooves on a vinyl record. */
+.vinyl {
+  background:
+    radial-gradient(circle, var(--label, #c33) 0 17%, #111 17.5% 18.5%, transparent 19%),
+    repeating-radial-gradient(circle, #161616 0 1px, #222 1.5px 3px),
+    #111;
+  box-shadow:
+    0 30px 50px -20px rgb(0 0 0 / 0.7),
+    inset 0 0 0 2px rgb(255 255 255 / 0.04);
+}
+
+.vinyl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 30deg, transparent 0 20%, rgb(255 255 255 / 0.12) 25%, transparent 30% 70%, rgb(255 255 255 / 0.08) 75%, transparent 80%);
 }
 
 /* Pen-stroke draw-in for X, O and the winning line (paths use pathLength="1"). */

@@ -2,18 +2,21 @@ import { cn } from "@/lib/cn";
 import type { Player } from "@/lib/game";
 import type { Theme } from "@/lib/themes";
 
-type Size = "cell" | "md" | "sm";
+/** `em` sizes the piece from the parent's font-size, for custom layouts. */
+type Size = "cell" | "md" | "sm" | "em";
 
 const SVG_SIZE: Record<Size, string> = {
   cell: "h-[58%] w-[58%]",
   md: "h-7 w-7",
   sm: "h-5 w-5",
+  em: "h-[0.9em] w-[0.9em]",
 };
 
 const EMOJI_SIZE: Record<Size, string> = {
-  cell: "text-[clamp(2.5rem,15vw,4.5rem)]",
+  cell: "text-[clamp(2.25rem,13vw,4.5rem)]",
   md: "text-[1.75rem]",
   sm: "text-xl",
+  em: "text-[1em]",
 };
 
 type Props = {
@@ -22,10 +25,14 @@ type Props = {
   size?: Size;
   /** Play the draw-in / pop animation when the mark appears. */
   animate?: boolean;
+  className?: string;
 };
 
-/** A player's piece: a hand-drawn style X / O, or the theme's emoji. */
-export function Mark({ player, theme, size = "cell", animate = true }: Props) {
+/**
+ * A player's piece: a pen-stroke X / O, or the theme's emoji. Colours come
+ * from the `--mark-x` / `--mark-o` CSS variables so each design can set them.
+ */
+export function Mark({ player, theme, size = "cell", animate = true, className }: Props) {
   const piece = theme.pieces[player];
 
   if (piece.emoji) {
@@ -36,6 +43,7 @@ export function Mark({ player, theme, size = "cell", animate = true }: Props) {
           "inline-block select-none leading-none",
           EMOJI_SIZE[size],
           animate && "animate-pop",
+          className,
         )}
       >
         {piece.emoji}
@@ -50,11 +58,12 @@ export function Mark({ player, theme, size = "cell", animate = true }: Props) {
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
-      strokeWidth={size === "cell" ? 11 : 14}
+      strokeWidth={size === "sm" || size === "md" ? 14 : 11}
       className={cn(
-        "glow overflow-visible",
+        "glow shrink-0 overflow-visible",
         SVG_SIZE[size],
-        player === "X" ? "text-px" : "text-po",
+        player === "X" ? "text-(--mark-x)" : "text-(--mark-o)",
+        className,
       )}
     >
       {player === "X" ? (

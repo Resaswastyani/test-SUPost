@@ -16,6 +16,20 @@ A two-player Tic-Tac-Toe game built with **Next.js 16**, **React 19** and **Tail
 - **Editable player names.** Click a name on the scoreboard to rename that player.
 - **Responsive and accessible.** Works on phone and desktop, every cell is a labelled button you can reach with the keyboard, results are read out to screen readers, and animations respect `prefers-reduced-motion`.
 
+## Design options
+
+This branch holds four full designs of the same game, so one can be picked. Open `/` to compare them.
+
+| Route | Option | Look |
+| --- | --- | --- |
+| `/hotline` | A · Hotline | Full-bleed colour per theme, a giant word behind a glass board, floating pieces, a rotary theme dial and a "Pick your theme" card section |
+| `/garden` | B · Pocket Garden | Warm yellow, a chunky headline and seed-packet themes scattered around the board. A packet opens, flips over to show your record with it, and sets the pieces |
+| `/groove` | C · Lockgroove | The board is an album sleeve on a spinning record with a tone arm. Moves read like a tracklist, and every finished game lands on the record shelf |
+| `/mix` | D · Mix | The Hotline hero and dial, the record shelf as match history, and the packets for picking themes |
+| `/original` | — | The first neon version |
+
+All options share one game hook (`src/lib/useGame.ts`), so rules, scoring, names, themes and match history behave the same everywhere and are saved on the device.
+
 ## Project structure
 
 ```
