@@ -13,7 +13,7 @@ const SVG_SIZE: Record<Size, string> = {
 };
 
 const EMOJI_SIZE: Record<Size, string> = {
-  cell: "text-[clamp(2.25rem,13vw,4.5rem)]",
+  cell: "text-[72cqw]",
   md: "text-[1.75rem]",
   sm: "text-xl",
   em: "text-[1em]",

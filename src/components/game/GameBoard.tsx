@@ -45,7 +45,8 @@ export function GameBoard({
       role="group"
       aria-label="Tic-tac-toe board"
       className={cn(
-        "relative grid aspect-square grid-cols-3 gap-(--gap) p-[calc(var(--gap)/2)]",
+        // Fixed equal rows: without grid-rows-3 a row holding a piece grows and the others shrink.
+        "relative grid aspect-square grid-cols-3 grid-rows-3 gap-(--gap) p-[calc(var(--gap)/2)]",
         gapClassName,
         className,
       )}
@@ -63,7 +64,8 @@ export function GameBoard({
               cell ? nameOf(cell) : "empty"
             }`}
             className={cn(
-              "group relative flex items-center justify-center outline-none",
+              // @container lets an emoji piece size itself from the cell width (cqw).
+              "@container group relative flex items-center justify-center overflow-hidden outline-none",
               playable ? "cursor-pointer" : "cursor-default",
               cellClassName({ index, cell, playable, winning, over }),
             )}

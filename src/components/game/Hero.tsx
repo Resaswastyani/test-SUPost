@@ -56,7 +56,7 @@ export function Hero({
 
   return (
     <section
-      className={cn("relative isolate overflow-hidden lg:h-dvh", footer ? "lg:min-h-[860px]" : "lg:min-h-[700px]")}
+      className={cn("relative isolate overflow-hidden lg:h-dvh", footer ? "lg:min-h-[760px]" : "lg:min-h-[600px]")}
       style={{ ["--foot" as string]: footer ? "13.5rem" : "0rem" }}
     >
       <div
@@ -133,7 +133,7 @@ export function Hero({
         <div className="mt-9 max-w-sm text-center lg:absolute lg:bottom-10 lg:left-10 lg:mt-0 lg:text-left">
           <h1
             key={headline}
-            className={cn(DISPLAY, "animate-rise flex items-center justify-center gap-3 text-[2.75rem] leading-[0.9] lg:justify-start lg:text-6xl")}
+            className={cn(DISPLAY, "animate-rise flex items-center justify-center gap-3 text-[2.75rem] leading-[0.9] lg:justify-start lg:text-[clamp(2.6rem,7.5vh,3.75rem)]")}
           >
             {outcome.status !== "draw" && (
               <span className="text-[0.7em]">
