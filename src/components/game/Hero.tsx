@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Game } from "@/lib/useGame";
-import { Mark } from "../../Mark";
-import { Dial } from "../shared/Dial";
-import { FloatingPieces, type Spot } from "../shared/FloatingPieces";
-import { GameBoard } from "../shared/GameBoard";
-import { ScorePopover } from "../shared/ScorePopover";
+import { Mark } from "./Mark";
+import { Dial } from "./Dial";
+import { FloatingPieces, type Spot } from "./FloatingPieces";
+import { GameBoard } from "./GameBoard";
+import { ScorePopover } from "./ScorePopover";
 
 export const DISPLAY = "font-(family-name:--font-anton) font-normal uppercase";
 
@@ -16,7 +16,7 @@ const SPOTS: Spot[] = [
   { top: "58%", left: "29%", size: 4, rotate: -12, player: "X", desktopOnly: true, delay: 1.2 },
   { top: "47%", left: "66%", size: 6, rotate: 10, player: "O", desktopOnly: true, delay: 0.6 },
   { top: "80%", left: "55%", size: 7.5, rotate: -16, player: "X", blur: 3, desktopOnly: true, delay: 2 },
-  { top: "74%", left: "86%", size: 4.5, rotate: 28, player: "X", blur: 2, delay: 1.6 },
+  { top: "36%", left: "90%", size: 4.5, rotate: 28, player: "X", blur: 2, delay: 1.6 },
 ];
 
 type NavLink = { href: string; label: string };
@@ -27,7 +27,7 @@ const DEFAULT_LINKS: NavLink[] = [
 ];
 
 /** The full-bleed hero: giant word, board in the middle, status bottom-left, dial bottom-right. */
-export function HotlineHero({
+export function Hero({
   game,
   footer,
   links = DEFAULT_LINKS,

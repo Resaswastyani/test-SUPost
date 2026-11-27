@@ -4,11 +4,11 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { THEMES, type Theme } from "@/lib/themes";
 import { useGame, type Game } from "@/lib/useGame";
-import { Mark } from "../../Mark";
-import { Toast } from "../shared/Toast";
-import { DISPLAY, HotlineHero } from "./HotlineHero";
+import { Mark } from "./Mark";
+import { Toast } from "./Toast";
+import { DISPLAY, Hero } from "./Hero";
 
-export default function HotlineGame() {
+export default function TicTacToe() {
   const game = useGame();
   const { theme, outcome, celebration } = game;
   const { palette } = theme;
@@ -29,7 +29,7 @@ export default function HotlineGame() {
       className="min-h-dvh font-(family-name:--font-archivo) transition-[background-color,color] duration-700"
       style={vars}
     >
-      <HotlineHero game={game} />
+      <Hero game={game} />
       <ThemeCards game={game} />
 
       {celebration && (

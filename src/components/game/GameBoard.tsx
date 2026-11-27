@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 import type { Cell, Line, Player } from "@/lib/game";
 import type { Game } from "@/lib/useGame";
-import { Mark } from "../../Mark";
+import { Mark } from "./Mark";
 
 export type CellView = {
   index: number;

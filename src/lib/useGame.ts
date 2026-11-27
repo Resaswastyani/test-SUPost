@@ -7,15 +7,12 @@ import { usePersistentState } from "./usePersistentState";
 
 export type Names = Record<Player, string>;
 export type MatchResult = Player | "draw";
-export type Match = { id: number; round: number; result: MatchResult; themeId: string; moves: number };
 export type Celebration = { key: number; result: MatchResult; round: number };
 
 export const MAX_NAME_LENGTH = 16;
-const MAX_HISTORY = 40;
 
 const DEFAULT_SCORES: Scores = { X: 0, O: 0, draws: 0 };
 const DEFAULT_NAMES: Names = { X: "", O: "" };
-const DEFAULT_HISTORY: Match[] = [];
 
 const count = (value: unknown) =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
@@ -33,20 +30,6 @@ const sanitizeNames = (value: unknown): Names => {
 };
 const sanitizeTheme = (value: unknown): string =>
   typeof value === "string" && THEMES.some((theme) => theme.id === value) ? value : DEFAULT_THEME_ID;
-const sanitizeHistory = (value: unknown): Match[] => {
-  if (!Array.isArray(value)) return DEFAULT_HISTORY;
-  return value
-    .map(asRecord)
-    .filter((m) => m.result === "X" || m.result === "O" || m.result === "draw")
-    .slice(-MAX_HISTORY)
-    .map((m) => ({
-      id: count(m.id),
-      round: count(m.round),
-      result: m.result as MatchResult,
-      themeId: sanitizeTheme(m.themeId),
-      moves: count(m.moves),
-    }));
-};
 
 /** Rebuilds the board from the order moves were played in. */
 function boardFrom(moves: number[], starter: Player): Board {
@@ -58,7 +41,7 @@ function boardFrom(moves: number[], starter: Player): Board {
 }
 
 /**
- * All game state in one place, shared by every design option. Moves are the
+ * All game state in one place. Moves are the
  * single source of truth: the board, whose turn it is and the result are all
  * derived from them, so nothing can drift out of sync.
  */
@@ -71,7 +54,6 @@ export function useGame() {
   const [scores, setScores] = usePersistentState("ttt:scores", DEFAULT_SCORES, sanitizeScores);
   const [names, setNames] = usePersistentState("ttt:names", DEFAULT_NAMES, sanitizeNames);
   const [themeId, setThemeId] = usePersistentState("ttt:theme", DEFAULT_THEME_ID, sanitizeTheme);
-  const [history, setHistory] = usePersistentState("ttt:history", DEFAULT_HISTORY, sanitizeHistory);
 
   const theme = getTheme(themeId);
   const board = useMemo(() => boardFrom(moves, starter), [moves, starter]);
@@ -94,13 +76,7 @@ export function useGame() {
         ? { ...current, draws: current.draws + 1 }
         : { ...current, [matchResult]: current[matchResult] + 1 },
     );
-    const id = Date.now();
-    setHistory((current) =>
-      [...current, { id, round, result: matchResult, themeId, moves: nextMoves.length }].slice(
-        -MAX_HISTORY,
-      ),
-    );
-    setCelebration({ key: id, result: matchResult, round });
+    setCelebration({ key: Date.now(), result: matchResult, round });
   }
 
   function newGame() {
@@ -117,7 +93,6 @@ export function useGame() {
     setRound(1);
     setCelebration(null);
     setScores(DEFAULT_SCORES);
-    setHistory(DEFAULT_HISTORY);
   }
 
   function rename(player: Player, name: string) {
@@ -147,7 +122,6 @@ export function useGame() {
     scores,
     names,
     theme,
-    history,
     celebration,
     nameOf,
     play,

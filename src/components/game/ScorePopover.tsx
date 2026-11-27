@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { Player } from "@/lib/game";
 import { MAX_NAME_LENGTH, type Game } from "@/lib/useGame";
-import { Mark } from "../../Mark";
+import { Mark } from "./Mark";
 
 type Props = {
   game: Game;
