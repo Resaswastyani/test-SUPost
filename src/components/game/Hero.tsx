@@ -148,16 +148,20 @@ export function Hero({
             <span className="min-w-0 break-words">{headline}</span>
           </h1>
           <p className="mt-3 text-[15px] leading-snug opacity-85">{description}</p>
-          <div className="mt-5 flex items-center justify-center gap-4 lg:justify-start">
-            <div className="text-left leading-none">
-              <span className={cn(DISPLAY, "text-[2.6rem] tabular-nums")}>
-                {scores.X}
-                <span className="opacity-50">–</span>
-                {scores.O}
-              </span>
-              <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wider opacity-70">
-                {scores.draws} {scores.draws === 1 ? "draw" : "draws"}
-              </span>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
+            <div role="group" aria-label="Scoreboard" className="flex items-stretch">
+              <ScoreItem
+                value={scores.X}
+                label={`${nameOf("X")} wins`}
+                icon={<Mark player="X" theme={theme} size="em" animate={false} />}
+              />
+              <ScoreItem value={scores.draws} label="Draws" icon={<span aria-hidden>🤝</span>} divider />
+              <ScoreItem
+                value={scores.O}
+                label={`${nameOf("O")} wins`}
+                icon={<Mark player="O" theme={theme} size="em" animate={false} />}
+                divider
+              />
             </div>
             <button
               type="button"
@@ -188,5 +192,33 @@ export function Hero({
 
       {footer && <div className="relative lg:absolute lg:inset-x-0 lg:bottom-0">{footer}</div>}
     </section>
+  );
+}
+
+/** One labelled count in the hero scoreboard: big number, piece and label under it. */
+function ScoreItem({
+  value,
+  label,
+  icon,
+  divider,
+}: {
+  value: number;
+  label: string;
+  icon: ReactNode;
+  divider?: boolean;
+}) {
+  return (
+    <div
+      aria-label={`${label}: ${value}`}
+      className={cn("flex flex-col items-center px-3.5 leading-none first:pl-0 lg:items-start", divider && "border-l border-current/25")}
+    >
+      <span key={value} className={cn(DISPLAY, "animate-pop text-[2.4rem] tabular-nums")}>
+        {value}
+      </span>
+      <span className="mt-1.5 flex max-w-[6.5rem] items-center gap-1 text-[10px] font-semibold uppercase tracking-wider opacity-80">
+        <span className="shrink-0 text-[13px] leading-none">{icon}</span>
+        <span className="truncate">{label}</span>
+      </span>
+    </div>
   );
 }

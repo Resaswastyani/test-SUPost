@@ -4,7 +4,7 @@ A two-player Tic-Tac-Toe game built with **Next.js 16**, **React 19** and **Tail
 
 ![Desktop, Classic theme](docs/screenshots/desktop.png)
 
-| Laptop | Tablet, Space theme | Phone, Snacks theme win |
+| Laptop | Tablet, Space theme | Phone, Snacks theme |
 | --- | --- | --- |
 | ![Laptop](docs/screenshots/laptop.png) | ![Tablet](docs/screenshots/tablet.jpg) | ![Phone](docs/screenshots/mobile.jpg) |
 
@@ -13,7 +13,7 @@ A two-player Tic-Tac-Toe game built with **Next.js 16**, **React 19** and **Tail
 - **Two players, one screen.** Players take turns tapping a square on the 3×3 glass board.
 - **Win and draw detection.** The headline announces whose turn it is, who won, or a draw. A line is drawn through the winning three and a toast confirms the result.
 - **New game** clears the board. Players take turns going first, so neither keeps the first-move edge. Press `N` for a new game from anywhere.
-- **Scoreboard.** The Score pill in the header opens wins, draws and both player names (click a name to rename it), plus Reset all. Everything is saved on the device, so a reload keeps the score.
+- **Scoreboard.** Wins for each player and draws are shown with labels under the status. The Score pill in the header opens the full scoreboard, where you can rename players (click a name) or Reset all. Everything is saved on the device, so a reload keeps the score.
 - **Five themes**, picked with a rotary dial or the theme cards: Classic X/O, Space 🚀🛸, Pets 🐱🐶, Snacks 🍕🍩 and Fire & Ice 🔥🧊. The background colour, giant headline word and floating pieces all change with the theme.
 - **Responsive.** Separate layouts for phone, tablet, laptop and desktop.
 - **Accessible.** Every square is a labelled button you can reach with the keyboard, the dial works with arrow keys, and animations respect `prefers-reduced-motion`.
